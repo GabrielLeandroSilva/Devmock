@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Dúvidas, ideias e feedback (Discussions)
+    url: https://github.com/GabrielLeandroSilva/Devmock/discussions
+    about: Pergunte, conte seu caso de uso ou proponha uma ideia antes de abrir uma issue.
+  - name: Wiki do DevMock
+    url: https://github.com/GabrielLeandroSilva/Devmock/wiki
+    about: Guia completo de comandos, CLI, cenários, roadmap e versões.
+  - name: DevMock no VS Code Marketplace
+    url: https://marketplace.visualstudio.com/items?itemName=devmock.devmock-vscode
+    about: Instalar a extensão ou ver a página no Marketplace.

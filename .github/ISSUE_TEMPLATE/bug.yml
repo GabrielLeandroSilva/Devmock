@@ -1,0 +1,72 @@
+name: Bug
+description: Algo não funcionou como esperado
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! Quanto mais contexto, mais rápido conseguimos reproduzir e corrigir.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do DevMock
+      placeholder: "ex.: 1.5.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - Extensão VS Code
+        - CLI (devmock)
+        - Ambos
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      placeholder: "ex.: VS Code 1.101 · Windows 11 · Node 24"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Rodei `devmock init`
+        2. Criei o Schema `User`
+        3. Rodei `devmock start`
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse
+    validations:
+      required: true
+  - type: textarea
+    id: atual
+    attributes:
+      label: O que aconteceu de verdade
+      description: Se puder, cole o body da resposta, a mensagem de erro ou um print.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / saída (opcional)
+      description: Saída do terminal, `Show Request Log` ou conteúdo do `.devmock/config.json` (sem dados sensíveis).
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Procurei issues parecidas antes de abrir esta
+          required: true
+        - label: Estou usando a versão mais recente do DevMock
+          required: false
