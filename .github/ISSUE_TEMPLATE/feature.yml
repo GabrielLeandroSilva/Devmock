@@ -1,0 +1,46 @@
+name: Ideia ou funcionalidade
+description: Sugestão de melhoria ou nova capacidade
+title: "[Ideia] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Conte o problema antes da solução — assim conseguimos avaliar o melhor caminho junto.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema você quer resolver?
+      description: O que você estava tentando fazer e onde travou hoje?
+      placeholder: "ex.: preciso testar tela de erro 429 no front, mas trocar o cenário global afeta as outras chamadas..."
+    validations:
+      required: true
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Como você imagina a solução?
+      description: Se tiver exemplo de comando, Schema ou fluxo, cole aqui.
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: O que você usa hoje como alternativa?
+      placeholder: "ex.: mocks manuais, MSW, Prism, json-server..."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Extensão (VS Code)
+        - CLI
+        - Core (Schema, geradores, cenários, export, validate)
+        - Documentação / Wiki
+        - Outro
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Procurei issues e Discussions parecidas antes de abrir esta
+          required: true
