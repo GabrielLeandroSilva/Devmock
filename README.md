@@ -21,7 +21,7 @@ Defina o contrato da API uma vez e desenvolva o front sem esperar o backend: moc
 - **Sem backend e sem sair do editor** — mock server local em `:4010`, Tree com cenários e rotas, Studio de Schema e request log dentro do VS Code. Precisa de terminal ou CI? A CLI faz o mesmo (`init`, `start`, `generate`, `export`, `import`, `validate`).
 - **Cenários de erro de verdade** — 7 cenários embutidos (`Default`, `Empty`, `401`, `403`, `500`, `429`, `Slow`) por endpoint, **sem restart**; force um cenário só naquela chamada com `?scenario=` ou header `X-Mock-Scenario`; simule instabilidade com `errorRate` (0–100) determinístico por seed.
 - **Dados realistas e brasileiros** — geradores `br.*` com CPF, CNPJ, CEP, celular, PIX, banco/agência/conta, endereço e nome (além de `brl`, `email`, `uuid`, `date`/`datetime`), com `seed` reproduzível.
-- **Confere a API real contra o contrato** — `Validate Real API` compara as respostas da API de verdade com o contrato e reporta `Compatible / Warning / Breaking` por endpoint.
+- **Confere a API real contra o contrato** — `Validate Real API` compara as respostas da API de verdade com o contrato e reporta `Compatible / Warning / Breaking` por endpoint. No CI, a [DevMock Action](https://github.com/GabrielLeandroSilva/devmock-action) roda a mesma validação a cada pull request.
 
 ![Validação de contrato pela CLI](docs/media/cli-validate.png)
 
