@@ -21,7 +21,7 @@ Defina o contrato da API uma vez e desenvolva o front sem esperar o backend: moc
 - **Sem backend e sem sair do editor** — mock server local em `:4010`, Tree com cenários e rotas, Studio de Schema e request log dentro do VS Code. Precisa de terminal ou CI? A CLI faz o mesmo (`init`, `start`, `generate`, `export`, `import`, `validate`).
 - **Cenários de erro de verdade** — 7 cenários embutidos (`Default`, `Empty`, `401`, `403`, `500`, `429`, `Slow`) por endpoint, **sem restart**; force um cenário só naquela chamada com `?scenario=` ou header `X-Mock-Scenario`; simule instabilidade com `errorRate` (0–100) determinístico por seed.
 - **Dados realistas e brasileiros** — geradores `br.*` com CPF, CNPJ, CEP, celular, PIX, banco/agência/conta, endereço e nome (além de `brl`, `email`, `uuid`, `date`/`datetime`), com `seed` reproduzível.
-- **Confere a API real contra o contrato** — `Validate Real API` compara as respostas da API de verdade com o contrato e reporta `Compatible / Warning / Breaking` por endpoint.
+- **Confere a API real contra o contrato** — `Validate Real API` compara as respostas da API de verdade com o contrato e reporta `Compatible / Warning / Breaking` por endpoint. No CI, a [DevMock Action](https://github.com/GabrielLeandroSilva/devmock-action) roda a mesma validação a cada pull request.
 
 ![Validação de contrato pela CLI](docs/media/cli-validate.png)
 
@@ -69,6 +69,22 @@ devmock validate <baseUrl> [dir]                    # API real × contrato
 ```
 
 ![Quickstart pela CLI: init, generate, start, curl e export](docs/media/cli-quickstart.png)
+
+## CI (GitHub Actions)
+
+Leve a validação para o pipeline com a [DevMock Action](https://github.com/GabrielLeandroSilva/devmock-action) (`v0.1.0`): a cada pull request ela compara a API real com o contrato (`.devmock/` ou OpenAPI avulso), publica a tabela por endpoint no Job Summary e falha o job em breaking changes.
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+  - uses: GabrielLeandroSilva/devmock-action@v1
+    with:
+      contract: .devmock
+      base-url: https://api.staging.exemplo.com
+      fail-on: breaking # breaking (padrão) | warning | never
+```
+
+Outputs `compatible`, `warnings`, `breaking` e `result`; relatório em `devmock-report.md`; inputs `contract`, `base-url`, `fail-on`, `timeout-ms` e `report-path`. Sem token: a Action só faz `GET` na `base-url`. Veja o [README da Action](https://github.com/GabrielLeandroSilva/devmock-action#readme) e a [release v0.1.0](https://github.com/GabrielLeandroSilva/devmock-action/releases/tag/v0.1.0).
 
 ## Exemplo
 
