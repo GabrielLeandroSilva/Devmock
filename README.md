@@ -70,6 +70,22 @@ devmock validate <baseUrl> [dir]                    # API real × contrato
 
 ![Quickstart pela CLI: init, generate, start, curl e export](docs/media/cli-quickstart.png)
 
+## CI (GitHub Actions)
+
+Leve a validação para o pipeline com a [DevMock Action](https://github.com/GabrielLeandroSilva/devmock-action) (`v0.1.0`): a cada pull request ela compara a API real com o contrato (`.devmock/` ou OpenAPI avulso), publica a tabela por endpoint no Job Summary e falha o job em breaking changes.
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+  - uses: GabrielLeandroSilva/devmock-action@v1
+    with:
+      contract: .devmock
+      base-url: https://api.staging.exemplo.com
+      fail-on: breaking # breaking (padrão) | warning | never
+```
+
+Outputs `compatible`, `warnings`, `breaking` e `result`; relatório em `devmock-report.md`; inputs `contract`, `base-url`, `fail-on`, `timeout-ms` e `report-path`. Sem token: a Action só faz `GET` na `base-url`. Veja o [README da Action](https://github.com/GabrielLeandroSilva/devmock-action#readme) e a [release v0.1.0](https://github.com/GabrielLeandroSilva/devmock-action/releases/tag/v0.1.0).
+
 ## Exemplo
 
 ```bash
